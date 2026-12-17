@@ -425,6 +425,7 @@
             flex-wrap: wrap;
             max-width: 900px;
             margin: 0 auto;
+            align-items: stretch;
         }
 
         .product-card {
@@ -465,7 +466,9 @@
         }
 
         .canvas-card {
-            display: block;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
             background-color: #ffffff;
             border: 1px solid #e2e8f0;
             border-radius: 16px;
@@ -473,8 +476,8 @@
             transition: all 0.3s ease;
             text-decoration: none;
             color: inherit;
+            flex: 1 1 380px;
             max-width: 380px;
-            margin: 0 auto;
         }
 
         .canvas-card:hover {
@@ -1344,8 +1347,8 @@
         <div class="products-grid">
             <a href="category.html" class="canvas-card">
                 <div style="width:100%;height:240px;background-color:#f8fafc;border-radius:12px;overflow:hidden;">
-                    <!-- TODO: replace with real Canvas Tarpaulin photo -->
-                    <img src="Tarpaulin ki photos.jpg" alt="Canvas Tarpaulin" style="width:100%;height:100%;object-fit:cover;display:block;">
+                    <!-- Canvas Tarpaulin photo -->
+                    <img src="Canvas tirpal.jpg" alt="Canvas Tarpaulin" style="width:100%;height:100%;object-fit:cover;display:block;">
                 </div>
                 <div style="padding:1.5rem;">
                     <div style="font-weight:700;font-size:1.3rem;color:#0f172a;margin-bottom:0.5rem;">Canvas Tarpaulin</div>
