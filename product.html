@@ -202,6 +202,12 @@
             margin-bottom: 1rem;
         }
 
+        .product-color-line {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+
         .product-rate {
             font-size: 1.1rem;
             font-weight: 700;
@@ -515,6 +521,7 @@
             </div>
             <div class="details-column">
                 <h1 id="product-name" class="product-name"></h1>
+                <div id="product-color" class="product-color-line"></div>
                 <div id="product-meta" class="product-meta"></div>
                 <div id="product-rate" class="product-rate"></div>
                 <hr class="divider">
@@ -595,6 +602,8 @@
                 name: "Green 2x2",
                 color: "Green",
                 quality: "2x2",
+                qualityName: "2x2 Ply",
+                colorName: "Green Colour",
                 width: 3,
                 rate: 350,
                 rateLabel: "Rs 350 per guz",
@@ -606,6 +615,8 @@
                 name: "Green 3x3 B Grade",
                 color: "Green",
                 quality: "3x3 B Grade",
+                qualityName: "3x3 B Grade",
+                colorName: "Green Colour",
                 width: 3,
                 rate: 400,
                 rateLabel: "Rs 400 per guz",
@@ -617,6 +628,8 @@
                 name: "Green 3x3 A Grade",
                 color: "Green",
                 quality: "3x3 A Grade",
+                qualityName: "3x3 A Grade",
+                colorName: "Green Colour",
                 width: 3,
                 rate: 450,
                 rateLabel: "Rs 450 per guz",
@@ -628,6 +641,8 @@
                 name: "Yellow 2x2",
                 color: "Yellow",
                 quality: "2x2",
+                qualityName: "2x2 Ply",
+                colorName: "Yellow Colour",
                 width: 5,
                 rate: 400,
                 rateLabel: "Rs 400 per guz",
@@ -639,6 +654,8 @@
                 name: "Yellow 3x3",
                 color: "Yellow",
                 quality: "3x3",
+                qualityName: "3x3 Ply",
+                colorName: "Yellow Colour",
                 width: 5,
                 rate: 600,
                 rateLabel: "Rs 600 per guz",
@@ -652,6 +669,7 @@
         const detailEl = document.getElementById('product-detail');
         const breadcrumbProductEl = document.getElementById('breadcrumb-product');
         const productNameEl = document.getElementById('product-name');
+        const productColorEl = document.getElementById('product-color');
         const productMetaEl = document.getElementById('product-meta');
         const productRateEl = document.getElementById('product-rate');
         const productImageEl = document.getElementById('product-image');
@@ -747,10 +765,10 @@
                 'Hello ATTOCK TARPAL HOUSE,\n' +
                 '\n' +
                 'I want to inquire about:\n' +
-                'Product: ' + currentProduct.name + '\n' +
-                'Color: ' + currentProduct.color + '\n' +
-                'Quality: ' + currentProduct.quality + '\n' +
-                'Width: ' + currentProduct.width + ' ft\n' +
+                'Product: ' + product.qualityName + ' - ' + product.colorName + '\n' +
+                'Color: ' + product.color + '\n' +
+                'Quality: ' + product.quality + '\n' +
+                'Width: ' + product.width + ' ft\n' +
                 'Size: ' + sizeLabel + '\n' +
                 'Quantity: ' + quantity + '\n' +
                 'Calculated Price: Rs ' + grandTotal.toLocaleString() + '\n' +
@@ -772,13 +790,14 @@
             notFoundEl.style.display = 'none';
             detailEl.style.display = 'grid';
 
-            document.title = product.name + ' | ATTOCK TARPAL HOUSE';
-            breadcrumbProductEl.textContent = product.name;
-            productNameEl.textContent = product.name;
+            document.title = product.qualityName + ' - ' + product.colorName + ' | ATTOCK TARPAL HOUSE';
+            breadcrumbProductEl.textContent = product.qualityName + ' - ' + product.colorName;
+            productNameEl.textContent = product.qualityName;
+            productColorEl.textContent = product.colorName;
             productMetaEl.textContent = 'Color: ' + product.color + ' · Quality: ' + product.quality + ' · Width: ' + product.width + ' ft';
             productRateEl.textContent = product.rateLabel;
             productImageEl.src = product.image;
-            productImageEl.alt = product.name;
+            productImageEl.alt = product.qualityName + ' ' + product.colorName;
 
             selectedSize = product.sizes[0];
             useCustom = false;
