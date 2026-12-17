@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yellow Lawa Plastic Tarpaulin | ATTOCK TARPAL HOUSE</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --bg-soft: #f8fafc;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --primary: #1e3a8a;
+            --radius: 12px;
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+            --transition: all 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+            color: var(--text);
+            background-color: var(--bg-soft);
+            line-height: 1.5;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Minimal Header */
+        header {
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-wa {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 1rem;
+            background: #25d366;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        /* Page Content */
+        .page-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem 4rem;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .breadcrumb a {
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumb-separator {
+            margin: 0 0.4rem;
+        }
+
+        /* Not Found */
+        .not-found {
+            text-align: center;
+            padding: 4rem 1rem;
+            color: var(--text-muted);
+        }
+
+        .not-found a {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Two Column Layout */
+        .product-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 768px) {
+            .product-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Left Column - Photo */
+        .photo-column {
+            display: flex;
+            justify-content: center;
+        }
+
+        .photo-wrapper {
+            width: 100%;
+            max-width: 480px;
+            height: 480px;
+            background-color: var(--bg-soft);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Right Column - Details */
+        .details-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-name {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .product-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .product-rate {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 1rem 0;
+        }
+
+        .section-heading {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Size Buttons */
+        .size-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .size-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.55rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+            background: var(--bg);
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .size-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .size-btn.selected {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+
+        /* Quantity */
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .qty-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            user-select: none;
+        }
+
+        .qty-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .qty-input {
+            width: 48px;
+            text-align: center;
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        /* Price Summary */
+        .price-summary {
+            background: var(--bg-soft);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* WhatsApp Button */
+        .btn-order {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 1rem;
+            background: #25d366;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 0.75rem;
+        }
+
+        .btn-order:hover {
+            background: #1fa854;
+        }
+
+        .order-note {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 0;
+        }
+
+        /* Info Section */
+        .info-section {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+            line-height: 1.6;
+        }
+
+        .info-section p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text);
+            color: #94a3b8;
+            padding: 2rem 1rem;
+            margin-top: 2rem;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .footer-inner {
+                grid-template-columns: 1fr 1fr 1fr;
+                text-align: left;
+            }
+        }
+
+        .footer-brand {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .footer-brand p {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-top: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .footer-heading {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: #38bdf8;
+        }
+
+        .footer-bottom {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #1e293b;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo">ATTOCK TARPAL HOUSE</a>
+
+            <div class="nav-actions">
+                <a href="yellow-lawa.html" class="btn-back">Back to Category</a>
+                <a href="https://wa.me/923065356922?text=Hello%2C%20I%20am%20interested%20in%20Yellow%20Lawa%20Plastic%20Tarpaulin" class="btn-wa" target="_blank">WhatsApp</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-content">
+        <nav class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span class="breadcrumb-separator">/</span>
+            <a href="yellow-lawa.html">Yellow Lawa Plastic Tarpaulin</a>
+            <span class="breadcrumb-separator">/</span>
+            <span id="breadcrumb-product"></span>
+        </nav>
+
+        <div id="not-found" class="not-found" style="display: none;">
+            <p>Product not found.</p>
+            <p><a href="yellow-lawa.html">Back to Yellow Lawa Plastic Tarpaulin</a></p>
+        </div>
+
+        <div id="product-detail" class="product-layout" style="display: none;">
+            <div class="photo-column">
+                <div class="photo-wrapper">
+                    <img id="product-image" src="Yellow tarpal.jpg" alt="Yellow Lawa Plastic Tarpaulin">
+                </div>
+            </div>
+            <div class="details-column">
+                <h1 id="product-name" class="product-name"></h1>
+                <div id="product-meta" class="product-meta"></div>
+                <div id="product-rate" class="product-rate"></div>
+                <hr class="divider">
+
+                <div class="section-heading">Select Size</div>
+                <div class="size-buttons" id="size-buttons"></div>
+
+                <div class="section-heading">Quantity</div>
+                <div class="quantity-selector">
+                    <button type="button" class="qty-btn" id="qty-minus">−</button>
+                    <input type="number" id="quantity" class="qty-input" value="1" min="1">
+                    <button type="button" class="qty-btn" id="qty-plus">+</button>
+                </div>
+
+                <div class="price-summary">
+                    <div class="summary-line">
+                        <span>Size</span>
+                        <span id="summary-size">--</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Price</span>
+                        <span id="summary-price">--</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <span id="summary-total">Rs 0</span>
+                    </div>
+                </div>
+
+                <a id="whatsapp-btn" class="btn-order" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
+                <p class="order-note">Opening WhatsApp does not confirm your order. We will confirm availability and final price through chat.</p>
+
+                <div class="info-section">
+                    <p><strong>Heaviest-duty, highest-quality plastic tarpaulin.</strong> Ready-made sizes only. No custom manufacturing.</p>
+                    <p><strong>Features:</strong> 100% Waterproof, UV-Resistant, Tear-Resistant, Extra Heavy-Duty</p>
+                    <p><strong>Common uses:</strong> Heavy-duty truck covers, Industrial covers, Agricultural protection, Construction</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                ATTOCK TARPAL HOUSE
+                <p>Attock, Pakistan &bull; WhatsApp: 0306 5356922</p>
+            </div>
+            <div>
+                <div class="footer-heading">Quick Links</div>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="yellow-lawa.html">Yellow Lawa Plastic Tarpaulin</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-heading">Connect</div>
+                <ul class="footer-links">
+                    <li><a href="tel:+923065356922">Call: 0306 5356922</a></li>
+                    <li><a href="https://wa.me/923065356922" target="_blank">WhatsApp</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 ATTOCK TARPAL HOUSE. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        const PRODUCTS = {
+            "12x18": { name: "12x18", price: 6000, priceLabel: "Rs 6,000" },
+            "15x18": { name: "15x18", price: 7000, priceLabel: "Rs 7,000" }
+        };
+
+        const notFoundEl = document.getElementById('not-found');
+        const detailEl = document.getElementById('product-detail');
+        const breadcrumbProductEl = document.getElementById('breadcrumb-product');
+        const productNameEl = document.getElementById('product-name');
+        const productMetaEl = document.getElementById('product-meta');
+        const productRateEl = document.getElementById('product-rate');
+        const productImageEl = document.getElementById('product-image');
+        const sizeButtonsEl = document.getElementById('size-buttons');
+        const quantityEl = document.getElementById('quantity');
+        const summarySizeEl = document.getElementById('summary-size');
+        const summaryPriceEl = document.getElementById('summary-price');
+        const summaryTotalEl = document.getElementById('summary-total');
+        const whatsappBtn = document.getElementById('whatsapp-btn');
+
+        let currentProduct = null;
+        let selectedSize = null;
+
+        function getQueryParam(key) {
+            const params = new URLSearchParams(window.location.search);
+            return params.get(key);
+        }
+
+        function formatCurrency(num) {
+            return 'Rs ' + Math.round(num).toLocaleString();
+        }
+
+        function updateCalculation() {
+            if (!currentProduct) return;
+
+            const price = currentProduct.price;
+            const quantity = parseInt(quantityEl.value) || 1;
+            const grandTotal = price * quantity;
+
+            summarySizeEl.textContent = selectedSize;
+            summaryPriceEl.textContent = currentProduct.priceLabel + ' × ' + quantity;
+            summaryTotalEl.textContent = formatCurrency(grandTotal);
+        }
+
+        function updateWhatsAppLink() {
+            if (!currentProduct) return;
+
+            const quantity = parseInt(quantityEl.value) || 1;
+            const grandTotal = currentProduct.price * quantity;
+
+            const message =
+                'Hello ATTOCK TARPAL HOUSE,\n' +
+                '\n' +
+                'I want to inquire about:\n' +
+                'Product: Yellow Lawa Plastic Tarpaulin\n' +
+                'Size: ' + selectedSize + '\n' +
+                'Quantity: ' + quantity + '\n' +
+                'Total Price: Rs ' + grandTotal.toLocaleString() + '\n' +
+                '\n' +
+                'Please confirm the order and availability.';
+
+            whatsappBtn.href = 'https://wa.me/923065356922?text=' + encodeURIComponent(message);
+        }
+
+        function renderProduct(sizeKey) {
+            const product = PRODUCTS[sizeKey];
+            if (!product) {
+                notFoundEl.style.display = 'block';
+                detailEl.style.display = 'none';
+                return;
+            }
+
+            currentProduct = product;
+            notFoundEl.style.display = 'none';
+            detailEl.style.display = 'grid';
+
+            document.title = product.name + ' | ATTOCK TARPAL HOUSE';
+            breadcrumbProductEl.textContent = product.name;
+            productNameEl.textContent = 'Yellow Lawa Plastic Tarpaulin - ' + product.name;
+            productMetaEl.textContent = 'Material: Heavy-Duty HDPE Plastic · Waterproof · UV-Resistant';
+            productRateEl.textContent = product.priceLabel;
+            productImageEl.src = 'Yellow tarpal.jpg';
+            productImageEl.alt = 'Yellow Lawa Plastic Tarpaulin - ' + product.name;
+
+            selectedSize = sizeKey;
+
+            sizeButtonsEl.innerHTML = '';
+            Object.keys(PRODUCTS).forEach(function(size) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'size-btn' + (size === selectedSize ? ' selected' : '');
+                btn.textContent = size;
+                btn.addEventListener('click', function() {
+                    selectedSize = size;
+                    currentProduct = PRODUCTS[size];
+                    productNameEl.textContent = 'Yellow Lawa Plastic Tarpaulin - ' + PRODUCTS[size].name;
+                    productRateEl.textContent = PRODUCTS[size].priceLabel;
+                    breadcrumbProductEl.textContent = PRODUCTS[size].name;
+                    document.title = PRODUCTS[size].name + ' | ATTOCK TARPAL HOUSE';
+                    updateSizeButtons();
+                    updateCalculation();
+                    updateWhatsAppLink();
+
+                    // Update URL without reload
+                    const newUrl = window.location.protocol + '//' + window.location.host + window.location.pathname + '?size=' + encodeURIComponent(size);
+                    window.history.replaceState({ path: newUrl }, '', newUrl);
+                });
+                sizeButtonsEl.appendChild(btn);
+            });
+
+            function updateSizeButtons() {
+                const buttons = sizeButtonsEl.querySelectorAll('.size-btn');
+                buttons.forEach(function(btn) {
+                    if (btn.textContent === selectedSize) {
+                        btn.classList.add('selected');
+                    } else {
+                        btn.classList.remove('selected');
+                    }
+                });
+            }
+
+            document.getElementById('qty-minus').addEventListener('click', function() {
+                let val = parseInt(quantityEl.value) || 1;
+                if (val > 1) {
+                    quantityEl.value = val - 1;
+                    updateCalculation();
+                    updateWhatsAppLink();
+                }
+            });
+
+            document.getElementById('qty-plus').addEventListener('click', function() {
+                let val = parseInt(quantityEl.value) || 1;
+                quantityEl.value = val + 1;
+                updateCalculation();
+                updateWhatsAppLink();
+            });
+
+            quantityEl.addEventListener('input', function() {
+                updateCalculation();
+                updateWhatsAppLink();
+            });
+
+            updateSizeButtons();
+            updateCalculation();
+            updateWhatsAppLink();
+        }
+
+        const sizeKey = getQueryParam('size');
+        if (sizeKey) {
+            renderProduct(sizeKey);
+        } else {
+            notFoundEl.style.display = 'block';
+            detailEl.style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
