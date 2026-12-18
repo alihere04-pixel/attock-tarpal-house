@@ -261,10 +261,29 @@
             margin-bottom: 1rem;
         }
 
-        .divider {
+.divider {
             border: none;
             border-top: 1px solid var(--border);
             margin: 1rem 0;
+        }
+
+        .trust-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .trust-badge {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #16a34a;
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
         }
 
         .section-heading {
@@ -401,6 +420,51 @@
 
         .btn-order:hover {
             background: #1fa854;
+        }
+
+        .order-form-box {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: var(--radius);
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .order-form-box .section-heading {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.75rem;
+        }
+
+        .order-form-box .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .order-form-box .input-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .order-form-box .input-field {
+            padding: 0.6rem 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--text);
+            background: var(--bg);
+            transition: var(--transition);
+        }
+
+        .order-form-box .input-field:focus {
+            outline: none;
+            border-color: var(--primary);
         }
 
         .order-note {
@@ -607,7 +671,12 @@
             <div class="details-column">
                 <h1 id="product-name" class="product-name"></h1>
                 <div id="product-meta" class="product-meta"></div>
-                <div id="product-rate" class="product-rate"></div>
+<div id="product-rate" class="product-rate"></div>
+                <div class="trust-badges">
+                    <span class="trust-badge">100% Waterproof</span>
+                    <span class="trust-badge">UV-Resistant</span>
+                    <span class="trust-badge">Heavy-Duty</span>
+                </div>
                 <hr class="divider">
 
                 <div class="section-heading">Select Size</div>
@@ -635,6 +704,21 @@
                     </div>
                 </div>
 
+                <div class="order-form-box">
+                    <div class="section-heading">Your Details (for WhatsApp order)</div>
+                    <div class="input-group" style="margin-bottom: 0.75rem;">
+                        <label class="input-label">Full Name</label>
+                        <input type="text" id="cust-name" class="input-field" placeholder="Enter your name">
+                    </div>
+                    <div class="input-group" style="margin-bottom: 0.75rem;">
+                        <label class="input-label">Phone Number</label>
+                        <input type="tel" id="cust-phone" class="input-field" placeholder="03XX XXXXXXX">
+                    </div>
+                    <div class="input-group" style="margin-bottom: 0.75rem;">
+                        <label class="input-label">Delivery Address</label>
+                        <input type="text" id="cust-address" class="input-field" placeholder="House, Street, City">
+                    </div>
+                </div>
                 <a id="whatsapp-btn" class="btn-order" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
                 <p class="order-note">Opening WhatsApp does not confirm your order. We will confirm availability and final price through chat.</p>
 
@@ -745,6 +829,10 @@
         function updateWhatsAppLink() {
             if (!currentProduct) return;
 
+            const custName = (document.getElementById('cust-name').value || '').trim();
+            const custPhone = (document.getElementById('cust-phone').value || '').trim();
+            const custAddress = (document.getElementById('cust-address').value || '').trim();
+
             const quantity = parseInt(quantityEl.value) || 1;
             const grandTotal = currentProduct.price * quantity;
 
@@ -757,6 +845,9 @@
                 'Quantity: ' + quantity + '\n' +
                 'Total Price: Rs ' + grandTotal.toLocaleString() + '\n' +
                 '\n' +
+                'Customer Name: ' + (custName || 'Not provided') + '\n' +
+                'Customer Phone: ' + (custPhone || 'Not provided') + '\n' +
+                'Delivery Address: ' + (custAddress || 'Not provided') + '\n' +
                 'Please confirm the order and availability.';
 
             whatsappBtn.href = 'https://wa.me/923065356922?text=' + encodeURIComponent(message);
@@ -861,6 +952,18 @@ productImageEl.src = product.images[0];
 
             quantityEl.addEventListener('input', function() {
                 updateCalculation();
+                updateWhatsAppLink();
+            });
+
+            document.getElementById('cust-name').addEventListener('input', function() {
+                updateWhatsAppLink();
+            });
+
+            document.getElementById('cust-phone').addEventListener('input', function() {
+                updateWhatsAppLink();
+            });
+
+            document.getElementById('cust-address').addEventListener('input', function() {
                 updateWhatsAppLink();
             });
 
