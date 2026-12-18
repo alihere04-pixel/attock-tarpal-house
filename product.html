@@ -165,9 +165,9 @@
 
         .photo-gallery {
             display: flex;
-            flex-direction: column;
+            flex-direction: row-reverse;
             gap: 0.75rem;
-            align-items: center;
+            align-items: flex-start;
         }
 
         .photo-main {
@@ -189,6 +189,7 @@
 
         .photo-thumbs {
             display: flex;
+            flex-direction: column;
             gap: 0.5rem;
         }
 
@@ -215,6 +216,17 @@
 
         .photo-thumb:hover {
             border-color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .photo-gallery {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .photo-thumbs {
+                flex-direction: row;
+            }
         }
 
         /* Right Column - Details */
@@ -646,7 +658,7 @@
                     <ul class="info-list">
                         <li><strong>Material:</strong> Heavy-Duty Cotton Canvas</li>
                         <li><strong>Colors:</strong> Green, Yellow</li>
-                        <li><strong>Qualities:</strong> 2x2 Ply, 3x3 B Grade, 3x3 A Grade (Green); 2x2 Ply, 3x3 Ply (Yellow)</li>
+                        <li><strong>Qualities:</strong> 2x2 Ply, 3x3 B Grade, 3x3 A Grade (Green); 2x2 Ply, 4x5 Ply (Yellow)</li>
                         <li><strong>Sizes:</strong> 9x12, 12x12, 12x15, 15x18 + Custom Size</li>
                         <li><strong>Pricing:</strong> Length × Width ÷ 9 × Rate per guz</li>
                     </ul>
@@ -758,10 +770,10 @@
                 customAllowed: true
             },
             "canvas-yellow-3x3": {
-                name: "Yellow 3x3",
+                name: "Yellow 4x5",
                 color: "Yellow",
-                quality: "3x3",
-                qualityName: "3x3 Ply",
+                quality: "4x5",
+                qualityName: "4x5 Ply",
                 colorName: "Yellow Colour",
                 width: 5,
                 rate: 600,
