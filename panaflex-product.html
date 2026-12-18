@@ -168,7 +168,14 @@
             justify-content: center;
         }
 
-        .photo-wrapper {
+        .photo-gallery {
+            display: flex;
+            flex-direction: row-reverse;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .photo-main {
             width: 100%;
             max-width: 480px;
             height: 480px;
@@ -176,15 +183,55 @@
             border-radius: var(--radius);
             overflow: hidden;
             border: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
 
-        .photo-wrapper img {
+        .photo-main img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
+        }
+
+        .photo-thumbs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .photo-thumb {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .photo-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-thumb.active {
+            border-color: var(--primary);
+        }
+
+        .photo-thumb:hover {
+            border-color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .photo-gallery {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .photo-thumbs {
+                flex-direction: row;
+            }
         }
 
         /* Right Column - Details */
@@ -515,8 +562,11 @@
 
         <div id="product-detail" class="product-layout" style="display: none;">
             <div class="photo-column">
-                <div class="photo-wrapper">
-                    <img id="product-image" src="Panaflex ki photos.jpg" alt="Panaflex">
+                <div class="photo-gallery">
+                    <div class="photo-main">
+                        <img id="product-image" src="" alt="">
+                    </div>
+                    <div class="photo-thumbs" id="photo-thumbs"></div>
                 </div>
             </div>
             <div class="details-column">
@@ -615,13 +665,13 @@
 
     <script>
         const PRODUCTS = {
-            "8x10": { name: "8x10", price: 1200, priceLabel: "Rs 1,200" },
-            "12x12": { name: "12x12", price: 2000, priceLabel: "Rs 2,000" },
-            "12x15": { name: "12x15", price: 2500, priceLabel: "Rs 2,500" },
-            "12x18": { name: "12x18", price: 2800, priceLabel: "Rs 2,800" },
-            "15x18": { name: "15x18", price: 3500, priceLabel: "Rs 3,500" },
-            "17x24": { name: "17x24", price: 5300, priceLabel: "Rs 5,300" },
-            "30x30": { name: "30x30", price: 11500, priceLabel: "Rs 11,500" }
+            "8x10": { name: "8x10", price: 1200, priceLabel: "Rs 1,200", image: "flix 1.jpg", images: ["flix 1.jpg", "flix 2.jpg", "flix 3.jpg", "flix 4.jpg"] },
+            "12x12": { name: "12x12", price: 2000, priceLabel: "Rs 2,000", image: "flix 1.jpg", images: ["flix 1.jpg", "flix 2.jpg", "flix 3.jpg", "flix 4.jpg"] },
+            "12x15": { name: "12x15", price: 2500, priceLabel: "Rs 2,500", image: "flix 1.jpg", images: ["flix 1.jpg", "flix 2.jpg", "flix 3.jpg", "flix 4.jpg"] },
+            "12x18": { name: "12x18", price: 2800, priceLabel: "Rs 2,800", image: "flix 1.jpg", images: ["flix 1.jpg", "flix 2.jpg", "flix 3.jpg", "flix 4.jpg"] },
+            "15x18": { name: "15x18", price: 3500, priceLabel: "Rs 3,500", image: "flix 1.jpg", images: ["flix 1.jpg", "flix 2.jpg", "flix 3.jpg", "flix 4.jpg"] },
+            "17x24": { name: "17x24", price: 5300, priceLabel: "Rs 5,300", image: "flix 1.jpg", images: ["flix 1.jpg", "flix 2.jpg", "flix 3.jpg", "flix 4.jpg"] },
+            "30x30": { name: "30x30", price: 11500, priceLabel: "Rs 11,500", image: "flix 1.jpg", images: ["flix 1.jpg", "flix 2.jpg", "flix 3.jpg", "flix 4.jpg"] }
         };
 
         const notFoundEl = document.getElementById('not-found');
@@ -682,6 +732,26 @@
             whatsappBtn.href = 'https://wa.me/923065356922?text=' + encodeURIComponent(message);
         }
 
+        function renderThumbnails(images) {
+            const thumbsEl = document.getElementById('photo-thumbs');
+            thumbsEl.innerHTML = '';
+            images.forEach(function(src, idx) {
+                const thumb = document.createElement('img');
+                thumb.src = src;
+                thumb.alt = 'Thumbnail ' + (idx + 1);
+                thumb.className = 'photo-thumb' + (idx === 0 ? ' active' : '');
+                thumb.addEventListener('click', function() {
+                    productImageEl.src = src;
+                    productImageEl.alt = 'Panaflex Tarpaulin - ' + currentProduct.name;
+                    thumbsEl.querySelectorAll('.photo-thumb').forEach(function(t) {
+                        t.classList.remove('active');
+                    });
+                    thumb.classList.add('active');
+                });
+                thumbsEl.appendChild(thumb);
+            });
+        }
+
         function renderProduct(sizeKey) {
             const product = PRODUCTS[sizeKey];
             if (!product) {
@@ -699,8 +769,9 @@
             productNameEl.textContent = 'Panaflex Tarpaulin - ' + product.name;
             productMetaEl.textContent = 'Material: PVC Flex · Waterproof · UV-Resistant';
             productRateEl.textContent = product.priceLabel;
-            productImageEl.src = 'Panaflex ki photos.jpg';
-            productImageEl.alt = 'Panaflex - ' + product.name;
+            productImageEl.src = product.images[0];
+            productImageEl.alt = 'Panaflex Tarpaulin - ' + product.name;
+            renderThumbnails(product.images);
 
             selectedSize = sizeKey;
 
@@ -715,6 +786,9 @@
                     currentProduct = PRODUCTS[size];
                     productNameEl.textContent = 'Panaflex Tarpaulin - ' + PRODUCTS[size].name;
                     productRateEl.textContent = PRODUCTS[size].priceLabel;
+                    productImageEl.src = PRODUCTS[size].images[0];
+                    productImageEl.alt = 'Panaflex Tarpaulin - ' + PRODUCTS[size].name;
+                    renderThumbnails(PRODUCTS[size].images);
                     breadcrumbProductEl.textContent = PRODUCTS[size].name;
                     document.title = PRODUCTS[size].name + ' | ATTOCK TARPAL HOUSE';
                     updateSizeButtons();
