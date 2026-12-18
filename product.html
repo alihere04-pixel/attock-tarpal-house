@@ -163,7 +163,14 @@
             justify-content: center;
         }
 
-        .photo-wrapper {
+        .photo-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .photo-main {
             width: 100%;
             max-width: 480px;
             height: 480px;
@@ -171,15 +178,43 @@
             border-radius: var(--radius);
             overflow: hidden;
             border: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
 
-        .photo-wrapper img {
+        .photo-main img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
+        }
+
+        .photo-thumbs {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .photo-thumb {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .photo-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-thumb.active {
+            border-color: var(--primary);
+        }
+
+        .photo-thumb:hover {
+            border-color: var(--primary);
         }
 
         /* Right Column - Details */
@@ -515,8 +550,11 @@
 
         <div id="product-detail" class="product-layout" style="display: none;">
             <div class="photo-column">
-                <div class="photo-wrapper">
-                    <img id="product-image" src="" alt="">
+                <div class="photo-gallery">
+                    <div class="photo-main">
+                        <img id="product-image" src="" alt="">
+                    </div>
+                    <div class="photo-thumbs" id="photo-thumbs"></div>
                 </div>
             </div>
             <div class="details-column">
@@ -608,7 +646,8 @@
                 rate: 350,
                 rateLabel: "Rs 350 per guz",
                 sizes: ["9x12", "12x12", "12x15", "15x18"],
-                image: "Tarpaulin ki photos.jpg",
+                image: "Canvas tirpal.jpg",
+                images: ["Canvas tirpal.jpg", "Tarpaulin ki photos.jpg"],
                 customAllowed: true
             },
             "canvas-green-3x3-b": {
@@ -621,7 +660,8 @@
                 rate: 400,
                 rateLabel: "Rs 400 per guz",
                 sizes: ["9x12", "12x12", "12x15", "15x18"],
-                image: "Tarpaulin ki photos.jpg",
+                image: "Canvas tirpal.jpg",
+                images: ["Canvas tirpal.jpg", "Tarpaulin ki photos.jpg"],
                 customAllowed: true
             },
             "canvas-green-3x3-a": {
@@ -634,7 +674,8 @@
                 rate: 450,
                 rateLabel: "Rs 450 per guz",
                 sizes: ["9x12", "12x12", "12x15", "15x18"],
-                image: "Tarpaulin ki photos.jpg",
+                image: "Canvas tirpal.jpg",
+                images: ["Canvas tirpal.jpg", "Tarpaulin ki photos.jpg"],
                 customAllowed: true
             },
             "canvas-yellow-2x2": {
@@ -647,7 +688,8 @@
                 rate: 400,
                 rateLabel: "Rs 400 per guz",
                 sizes: ["9x12", "12x12", "12x15", "15x18"],
-                image: "Tarpaulin ki photos.jpg",
+                image: "Canvas tirpal.jpg",
+                images: ["Canvas tirpal.jpg", "Tarpaulin ki photos.jpg"],
                 customAllowed: true
             },
             "canvas-yellow-3x3": {
@@ -660,7 +702,8 @@
                 rate: 600,
                 rateLabel: "Rs 600 per guz",
                 sizes: ["9x12", "12x12", "12x15", "15x18"],
-                image: "Tarpaulin ki photos.jpg",
+                image: "Canvas tirpal.jpg",
+                images: ["Canvas tirpal.jpg", "Tarpaulin ki photos.jpg"],
                 customAllowed: true
             }
         };
@@ -673,6 +716,7 @@
         const productMetaEl = document.getElementById('product-meta');
         const productRateEl = document.getElementById('product-rate');
         const productImageEl = document.getElementById('product-image');
+        const productThumbsEl = document.getElementById('photo-thumbs');
         const sizeButtonsEl = document.getElementById('size-buttons');
         const customLengthEl = document.getElementById('custom-length');
         const customWidthEl = document.getElementById('custom-width');
@@ -796,7 +840,7 @@
             productColorEl.textContent = product.colorName;
             productMetaEl.textContent = 'Color: ' + product.color + ' · Quality: ' + product.quality + ' · Width: ' + product.width + ' ft';
             productRateEl.textContent = product.rateLabel;
-            productImageEl.src = product.image;
+            productImageEl.src = product.images[0];
             productImageEl.alt = product.qualityName + ' ' + product.colorName;
 
             selectedSize = product.sizes[0];
@@ -818,6 +862,28 @@
                     updateWhatsAppLink();
                 });
                 sizeButtonsEl.appendChild(btn);
+            });
+
+            // Create photo thumbnails
+            productThumbsEl.innerHTML = '';
+            product.images.forEach(function(img, idx) {
+                const thumb = document.createElement('div');
+                thumb.className = 'photo-thumb' + (idx === 0 ? ' active' : '');
+                const thumbImg = document.createElement('img');
+                thumbImg.src = img;
+                thumbImg.alt = 'Product image ' + (idx + 1);
+                thumb.appendChild(thumbImg);
+                thumb.addEventListener('click', function() {
+                    productImageEl.src = img;
+                    productImageEl.alt = product.qualityName + ' ' + product.colorName;
+                    // Update active thumbnail
+                    const thumbs = productThumbsEl.querySelectorAll('.photo-thumb');
+                    thumbs.forEach(function(t) {
+                        t.classList.remove('active');
+                    });
+                    thumb.classList.add('active');
+                });
+                productThumbsEl.appendChild(thumb);
             });
 
             function updateSizeButtons() {
