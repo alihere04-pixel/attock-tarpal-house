@@ -162,13 +162,20 @@
             }
         }
 
-        /* Left Column - Photo */
+/* Left Column - Photo */
         .photo-column {
             display: flex;
             justify-content: center;
         }
 
-        .photo-wrapper {
+        .photo-gallery {
+            display: flex;
+            flex-direction: row-reverse;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .photo-main {
             width: 100%;
             max-width: 480px;
             height: 480px;
@@ -176,15 +183,55 @@
             border-radius: var(--radius);
             overflow: hidden;
             border: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
 
-        .photo-wrapper img {
+        .photo-main img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
+        }
+
+        .photo-thumbs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .photo-thumb {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .photo-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-thumb.active {
+            border-color: var(--primary);
+        }
+
+        .photo-thumb:hover {
+            border-color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .photo-gallery {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .photo-thumbs {
+                flex-direction: row;
+            }
         }
 
         /* Right Column - Details */
@@ -549,9 +596,12 @@
         </div>
 
         <div id="product-detail" class="product-layout" style="display: none;">
-            <div class="photo-column">
-                <div class="photo-wrapper">
-                    <img id="product-image" src="Yellow tarpal.jpg" alt="Yellow Lawa Plastic Tarpaulin">
+<div class="photo-column">
+                <div class="photo-gallery">
+                    <div class="photo-main">
+                        <img id="product-image" src="" alt="">
+                    </div>
+                    <div class="photo-thumbs" id="photo-thumbs"></div>
                 </div>
             </div>
             <div class="details-column">
@@ -650,8 +700,8 @@
 
     <script>
         const PRODUCTS = {
-            "12x18": { name: "12x18", price: 6000, priceLabel: "Rs 6,000" },
-            "15x18": { name: "15x18", price: 7000, priceLabel: "Rs 7,000" }
+            "12x18": { name: "12x18", price: 6000, priceLabel: "Rs 6,000", image: "yellow p 1.jpg", images: ["yellow p 1.jpg", "yellow p 2.jpg", "yellow p 3.jpg", "yellow p 4.jpg", "yellow p 5.jpg", "yellow p 6.jpg"] },
+            "15x18": { name: "15x18", price: 7000, priceLabel: "Rs 7,000", image: "yellow p 1.jpg", images: ["yellow p 1.jpg", "yellow p 2.jpg", "yellow p 3.jpg", "yellow p 4.jpg", "yellow p 5.jpg", "yellow p 6.jpg"] }
         };
 
         const notFoundEl = document.getElementById('not-found');
@@ -712,6 +762,26 @@
             whatsappBtn.href = 'https://wa.me/923065356922?text=' + encodeURIComponent(message);
         }
 
+        function renderThumbnails(images) {
+            const thumbsEl = document.getElementById('photo-thumbs');
+            thumbsEl.innerHTML = '';
+            images.forEach(function(src, idx) {
+                const thumb = document.createElement('img');
+                thumb.src = src;
+                thumb.alt = 'Thumbnail ' + (idx + 1);
+                thumb.className = 'photo-thumb' + (idx === 0 ? ' active' : '');
+                thumb.addEventListener('click', function() {
+                    productImageEl.src = src;
+                    productImageEl.alt = 'Yellow Lawa Plastic Tarpaulin - ' + currentProduct.name;
+                    thumbsEl.querySelectorAll('.photo-thumb').forEach(function(t) {
+                        t.classList.remove('active');
+                    });
+                    thumb.classList.add('active');
+                });
+                thumbsEl.appendChild(thumb);
+            });
+        }
+
         function renderProduct(sizeKey) {
             const product = PRODUCTS[sizeKey];
             if (!product) {
@@ -729,8 +799,9 @@
             productNameEl.textContent = 'Yellow Lawa Plastic Tarpaulin - ' + product.name;
             productMetaEl.textContent = 'Material: Heavy-Duty HDPE Plastic Â· Waterproof Â· UV-Resistant';
             productRateEl.textContent = product.priceLabel;
-            productImageEl.src = 'Yellow tarpal.jpg';
+productImageEl.src = product.images[0];
             productImageEl.alt = 'Yellow Lawa Plastic Tarpaulin - ' + product.name;
+            renderThumbnails(product.images);
 
             selectedSize = sizeKey;
 
@@ -745,6 +816,9 @@
                     currentProduct = PRODUCTS[size];
                     productNameEl.textContent = 'Yellow Lawa Plastic Tarpaulin - ' + PRODUCTS[size].name;
                     productRateEl.textContent = PRODUCTS[size].priceLabel;
+                    productImageEl.src = PRODUCTS[size].images[0];
+                    productImageEl.alt = 'Yellow Lawa Plastic Tarpaulin - ' + PRODUCTS[size].name;
+                    renderThumbnails(PRODUCTS[size].images);
                     breadcrumbProductEl.textContent = PRODUCTS[size].name;
                     document.title = PRODUCTS[size].name + ' | ATTOCK TARPAL HOUSE';
                     updateSizeButtons();
