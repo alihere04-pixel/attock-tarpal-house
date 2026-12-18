@@ -671,28 +671,38 @@
         }
 
         function calculateCutting(width, length, rollWidth) {
-            const pieces = Math.ceil(width / rollWidth);
-            let remainingWidth = width;
             let totalCutLength = 0;
             let cuttingPieces = [];
 
-            for (let i = 0; i < pieces; i++) {
-                if (remainingWidth >= rollWidth) {
-                    totalCutLength += length;
-                    cuttingPieces.push({
-                        width: rollWidth,
-                        length: length,
-                        type: 'full'
-                    });
-                    remainingWidth -= rollWidth;
-                } else {
-                    totalCutLength += length / 2;
-                    cuttingPieces.push({
-                        width: remainingWidth,
-                        length: length,
-                        type: 'half'
-                    });
-                    remainingWidth = 0;
+            if (width <= rollWidth) {
+                let n = Math.floor(rollWidth / width);
+                if (n < 1) n = 1;
+                let pieceWidth = rollWidth / n;
+                let cutPerPiece = length / n;
+                totalCutLength = cutPerPiece;
+                cuttingPieces.push({
+                    width: pieceWidth,
+                    length: length,
+                    type: 'narrow',
+                    n: n,
+                    cutLength: cutPerPiece
+                });
+            } else {
+                let remaining = width;
+                while (remaining > 0) {
+                    if (remaining >= rollWidth) {
+                        totalCutLength += length;
+                        cuttingPieces.push({ width: rollWidth, length: length, type: 'full' });
+                        remaining -= rollWidth;
+                    } else if (Math.abs(remaining - rollWidth / 2) < 0.01) {
+                        totalCutLength += length / 2;
+                        cuttingPieces.push({ width: remaining, length: length, type: 'half' });
+                        remaining = 0;
+                    } else {
+                        totalCutLength += length;
+                        cuttingPieces.push({ width: remaining, length: length, type: 'full' });
+                        remaining = 0;
+                    }
                 }
             }
 
@@ -724,8 +734,10 @@
                     div.className = 'cutting-item';
                     if (piece.type === 'full') {
                         div.textContent = 'Piece ' + (idx + 1) + ': ' + piece.width + ' ft × ' + piece.length + ' ft (full roll width)';
-                    } else {
+                    } else if (piece.type === 'half') {
                         div.textContent = 'Piece ' + (idx + 1) + ': ' + piece.width + ' ft × ' + piece.length + ' ft (' + rollWidth + ' ft × ' + (piece.length / 2) + ' ft cut, center se aadha, joda)';
+                    } else if (piece.type === 'narrow') {
+                        div.textContent = 'Cut: ' + piece.width + ' ft × ' + piece.length + ' ft (roll width cut into ' + piece.n + ' pieces of ' + piece.cutLength.toFixed(2) + ' ft each, joined lengthwise to make ' + piece.cutLength.toFixed(2) + ' ft × ' + piece.length + ' ft)';
                     }
                     cuttingListEl.appendChild(div);
                 });
