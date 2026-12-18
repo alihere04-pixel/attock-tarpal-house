@@ -168,7 +168,14 @@
             justify-content: center;
         }
 
-        .photo-wrapper {
+        .photo-gallery {
+            display: flex;
+            flex-direction: row-reverse;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .photo-main {
             width: 100%;
             max-width: 480px;
             height: 480px;
@@ -176,15 +183,44 @@
             border-radius: var(--radius);
             overflow: hidden;
             border: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
 
-        .photo-wrapper img {
+        .photo-main img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
+        }
+
+        .photo-thumbs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .photo-thumb {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .photo-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-thumb.active {
+            border-color: var(--primary);
+        }
+
+        .photo-thumb:hover {
+            border-color: var(--primary);
         }
 
         /* Right Column - Details */
@@ -575,8 +611,11 @@
 
         <div id="product-detail" class="product-layout" style="display: none;">
             <div class="photo-column">
-                <div class="photo-wrapper">
-                    <img id="product-image" src="Green jali.jpg" alt="Green Jali">
+                <div class="photo-gallery">
+                    <div class="photo-main">
+                        <img id="product-image" src="" alt="">
+                    </div>
+                    <div class="photo-thumbs" id="photo-thumbs"></div>
                 </div>
             </div>
             <div class="details-column">
@@ -692,8 +731,8 @@
 
     <script>
         const GRADES = {
-            "a": { name: "A Grade", gradeKey: "a", rollWidth: 13, rate: 800, rateLabel: "Rs 800 per guz", image: "Green jali.jpg" },
-            "c": { name: "C Grade", gradeKey: "c", rollWidth: 10, rate: 400, rateLabel: "Rs 400 per guz", image: "Green jali.jpg" }
+            "a": { name: "A Grade", gradeKey: "a", rollWidth: 13, rate: 800, rateLabel: "Rs 800 per guz", image: "jali 1.jpg", images: ["jali 1.jpg", "jali 2.jpg", "jali 3.jpg", "jali 4.jpg", "jali 5.jpg", "jali 6.jpg"] },
+            "c": { name: "C Grade", gradeKey: "c", rollWidth: 10, rate: 400, rateLabel: "Rs 400 per guz", image: "jali 1.jpg", images: ["jali 1.jpg", "jali 2.jpg", "jali 3.jpg", "jali 4.jpg", "jali 5.jpg", "jali 6.jpg"] }
         };
 
         const notFoundEl = document.getElementById('not-found');
@@ -875,6 +914,26 @@
             whatsappBtn.href = 'https://wa.me/923065356922?text=' + encodeURIComponent(message);
         }
 
+        function renderThumbnails(images) {
+            const thumbsEl = document.getElementById('photo-thumbs');
+            thumbsEl.innerHTML = '';
+            images.forEach(function(src, idx) {
+                const thumb = document.createElement('img');
+                thumb.src = src;
+                thumb.alt = 'Thumbnail ' + (idx + 1);
+                thumb.className = 'photo-thumb' + (idx === 0 ? ' active' : '');
+                thumb.addEventListener('click', function() {
+                    productImageEl.src = src;
+                    productImageEl.alt = 'Green Jali - ' + currentGrade.name;
+                    thumbsEl.querySelectorAll('.photo-thumb').forEach(function(t) {
+                        t.classList.remove('active');
+                    });
+                    thumb.classList.add('active');
+                });
+                thumbsEl.appendChild(thumb);
+            });
+        }
+
         function renderGrade(gradeKey) {
             const grade = GRADES[gradeKey];
             if (!grade) {
@@ -892,8 +951,9 @@
             productNameEl.textContent = 'Green Jali - ' + grade.name;
             productMetaEl.textContent = 'Width: ' + grade.rollWidth + ' ft · Rate: ' + grade.rateLabel;
             productRateEl.textContent = grade.rateLabel;
-            productImageEl.src = grade.image;
+            productImageEl.src = grade.images[0];
             productImageEl.alt = 'Green Jali - ' + grade.name;
+            renderThumbnails(grade.images);
 
             inputNoteEl.textContent = 'Width and length in feet. Roll width: ' + grade.rollWidth + ' ft (' + grade.name + ')';
 
@@ -911,8 +971,9 @@
                     productNameEl.textContent = 'Green Jali - ' + GRADES[key].name;
                     productMetaEl.textContent = 'Width: ' + GRADES[key].rollWidth + ' ft · Rate: ' + GRADES[key].rateLabel;
                     productRateEl.textContent = GRADES[key].rateLabel;
-                    productImageEl.src = GRADES[key].image;
+                    productImageEl.src = GRADES[key].images[0];
                     productImageEl.alt = 'Green Jali - ' + GRADES[key].name;
+                    renderThumbnails(GRADES[key].images);
                     inputNoteEl.textContent = 'Width and length in feet. Roll width: ' + GRADES[key].rollWidth + ' ft (' + GRADES[key].name + ')';
                     document.title = GRADES[key].name + ' | ATTOCK TARPAL HOUSE';
                     breadcrumbProductEl.textContent = GRADES[key].name;
