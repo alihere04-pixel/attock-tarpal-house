@@ -615,7 +615,7 @@
 
                 <div class="section-heading">Quantity</div>
                 <div class="quantity-selector">
-                    <button type="button" class="qty-btn" id="qty-minus">âˆ’</button>
+                    <button type="button" class="qty-btn" id="qty-minus">−</button>
                     <input type="number" id="quantity" class="qty-input" value="1" min="1">
                     <button type="button" class="qty-btn" id="qty-plus">+</button>
                 </div>
@@ -640,7 +640,7 @@
 
                 <div class="info-section">
                     <div class="info-heading">About this product</div>
-                    <p>Yellow Lawa Plastic Tarpaulin is the heaviest-duty, highest-quality plastic tarpaulin available. Made from premium HDPE material, it is designed for the toughest outdoor conditions â€” offering superior strength, waterproofing, and long-term durability. Ideal for heavy-duty truck covers, industrial covers, agricultural protection, and construction.</p>
+                    <p>Yellow Lawa Plastic Tarpaulin is the heaviest-duty, highest-quality plastic tarpaulin available. Made from premium HDPE material, it is designed for the toughest outdoor conditions — offering superior strength, waterproofing, and long-term durability. Ideal for heavy-duty truck covers, industrial covers, agricultural protection, and construction.</p>
                     <div class="info-subheading">Product Details</div>
                     <ul class="info-list">
                         <li><strong>Material:</strong> Heavy-Duty HDPE Plastic (Highest Quality)</li>
@@ -738,7 +738,7 @@
             const grandTotal = price * quantity;
 
             summarySizeEl.textContent = selectedSize;
-            summaryPriceEl.textContent = currentProduct.priceLabel + ' Ã— ' + quantity;
+            summaryPriceEl.textContent = currentProduct.priceLabel + ' × ' + quantity;
             summaryTotalEl.textContent = formatCurrency(grandTotal);
         }
 
@@ -797,7 +797,7 @@
             document.title = product.name + ' | ATTOCK TARPAL HOUSE';
             breadcrumbProductEl.textContent = product.name;
             productNameEl.textContent = 'Yellow Lawa Plastic Tarpaulin - ' + product.name;
-            productMetaEl.textContent = 'Material: Heavy-Duty HDPE Plastic Â· Waterproof Â· UV-Resistant';
+            productMetaEl.textContent = 'Material: Heavy-Duty HDPE Plastic · Waterproof · UV-Resistant';
             productRateEl.textContent = product.priceLabel;
 productImageEl.src = product.images[0];
             productImageEl.alt = 'Yellow Lawa Plastic Tarpaulin - ' + product.name;
