@@ -72,11 +72,66 @@
         }
 
         .logo {
-            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            text-decoration: none;
+        }
+        .logo-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            background-color: #1e3a8a;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 800;
+            border-radius: 8px;
+            letter-spacing: 0.02em;
+        }
+        .logo-text {
+            font-size: 1.15rem;
             font-weight: 800;
             letter-spacing: 0.05em;
-            color: var(--primary);
+            color: #1e3a8a;
             text-transform: uppercase;
+        }
+
+        .nav-dropdown {
+            position: relative;
+        }
+        .dropdown-toggle {
+            cursor: pointer;
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 240px;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 0.5rem 0;
+            list-style: none;
+            z-index: 1000;
+        }
+        .dropdown-menu.open {
+            display: block;
+        }
+        .dropdown-link {
+            display: block;
+            padding: 0.6rem 1rem;
+            font-size: 0.9rem;
+            color: #374151;
+            text-decoration: none;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .dropdown-link:hover {
+            background-color: #f0f7ff;
+            color: #1e3a8a;
         }
 
         .nav-actions {
@@ -295,10 +350,25 @@
 
     <header>
         <div class="header-inner">
-            <a href="index.html" class="logo">ATTOCK TARPAL HOUSE</a>
+            <a href="index.html" class="logo">
+                <span class="logo-icon">AT</span>
+                <span class="logo-text">ATTOCK TARPAL HOUSE</span>
+            </a>
 
             <div class="nav-actions">
                 <a href="index.html" class="btn-back">Back to Home</a>
+                <ul class="nav-dropdown" style="position: relative; list-style: none;">
+                    <li style="list-style: none;">
+                        <a href="index.html#products" class="btn-back dropdown-toggle" id="productsDropdownToggle" style="cursor: pointer;">Products ▾</a>
+                        <ul class="dropdown-menu" id="productsDropdownMenu">
+                            <li><a href="category.html" class="dropdown-link">Canvas Tarpaulin</a></li>
+                            <li><a href="orange-silver.html" class="dropdown-link">Orange &amp; Silver Plastic</a></li>
+                            <li><a href="panaflex.html" class="dropdown-link">Panaflex Tarpaulin</a></li>
+                            <li><a href="yellow-lawa.html" class="dropdown-link">Yellow Lawa Plastic Tarpaulin</a></li>
+                            <li><a href="green-jali.html" class="dropdown-link">Green Jali</a></li>
+                        </ul>
+                    </li>
+                </ul>
                 <a href="https://wa.me/923065356922?text=Hello%2C%20I%20am%20interested%20in%20Orange%20%26%20Silver%20Plastic" class="btn-wa" target="_blank">WhatsApp</a>
             </div>
         </div>
@@ -458,5 +528,22 @@
         </div>
     </footer>
 
+    <script>
+        // Products dropdown
+        document.addEventListener('DOMContentLoaded', function() {
+            var toggle = document.getElementById('productsDropdownToggle');
+            var menu = document.getElementById('productsDropdownMenu');
+            if (!toggle || !menu) return;
+            toggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                menu.classList.toggle('open');
+            });
+            document.addEventListener('click', function(e) {
+                if (!toggle.contains(e.target) && !menu.contains(e.target)) {
+                    menu.classList.remove('open');
+                }
+            });
+        });
+    </script>
 </body>
 </html>

@@ -40,11 +40,29 @@
         }
 
         .logo {
-            font-size: 1.35rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            text-decoration: none;
+        }
+        .logo-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            background-color: #1e3a8a;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 800;
+            border-radius: 8px;
+            letter-spacing: 0.02em;
+        }
+        .logo-text {
+            font-size: 1.15rem;
             font-weight: 800;
             letter-spacing: 0.05em;
             color: #1e3a8a;
-            text-decoration: none;
             text-transform: uppercase;
         }
 
@@ -64,6 +82,42 @@
         }
 
         .nav-link:hover {
+            color: #1e3a8a;
+        }
+
+        .nav-dropdown {
+            position: relative;
+        }
+        .dropdown-toggle {
+            cursor: pointer;
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 240px;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 0.5rem 0;
+            list-style: none;
+            z-index: 1000;
+        }
+        .dropdown-menu.open {
+            display: block;
+        }
+        .dropdown-link {
+            display: block;
+            padding: 0.6rem 1rem;
+            font-size: 0.9rem;
+            color: #374151;
+            text-decoration: none;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .dropdown-link:hover {
+            background-color: #f0f7ff;
             color: #1e3a8a;
         }
 
@@ -140,6 +194,15 @@
                 width: 100%;
                 justify-content: center;
                 margin-top: 0.5rem;
+            }
+
+            .dropdown-menu {
+                position: static;
+                box-shadow: none;
+                border: none;
+                padding-left: 1rem;
+                width: 100%;
+                min-width: 0;
             }
         }
 
@@ -767,7 +830,10 @@
 
     <header class="header">
         <div class="nav-container">
-            <a href="#home" class="logo">ATTOCK TARPAL HOUSE</a>
+            <a href="#home" class="logo">
+                <span class="logo-icon">AT</span>
+                <span class="logo-text">ATTOCK TARPAL HOUSE</span>
+            </a>
 
             <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -779,7 +845,16 @@
 
             <ul class="nav-menu" id="navMenu">
                 <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#products" class="nav-link">Products</a></li>
+                <li class="nav-dropdown">
+                    <a href="#products" class="nav-link dropdown-toggle" id="productsDropdownToggle">Products ▾</a>
+                    <ul class="dropdown-menu" id="productsDropdownMenu">
+                        <li><a href="category.html" class="dropdown-link">Canvas Tarpaulin</a></li>
+                        <li><a href="orange-silver.html" class="dropdown-link">Orange &amp; Silver Plastic</a></li>
+                        <li><a href="panaflex.html" class="dropdown-link">Panaflex Tarpaulin</a></li>
+                        <li><a href="yellow-lawa.html" class="dropdown-link">Yellow Lawa Plastic Tarpaulin</a></li>
+                        <li><a href="green-jali.html" class="dropdown-link">Green Jali</a></li>
+                    </ul>
+                </li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
                 <li>
                     <a href="https://wa.me/923065356922" class="whatsapp-btn" target="_blank" rel="noopener noreferrer">
@@ -1061,6 +1136,21 @@
 
         menuToggle.addEventListener('click', () => {
             navMenu.classList.toggle('active');
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            var toggle = document.getElementById('productsDropdownToggle');
+            var menu = document.getElementById('productsDropdownMenu');
+            if (!toggle || !menu) return;
+            toggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                menu.classList.toggle('open');
+            });
+            document.addEventListener('click', function(e) {
+                if (!toggle.contains(e.target) && !menu.contains(e.target)) {
+                    menu.classList.remove('open');
+                }
+            });
         });
 
         document.getElementById('contact-form').addEventListener('submit', function(e) {
