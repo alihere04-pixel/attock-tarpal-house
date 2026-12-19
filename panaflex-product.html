@@ -380,6 +380,28 @@
             border-radius: 9999px;
         }
 
+        .stock-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #16a34a;
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            margin-bottom: 0.5rem;
+        }
+
+        .stock-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #16a34a;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
         .section-heading {
             font-size: 0.8rem;
             font-weight: 700;
@@ -780,6 +802,10 @@
                 <h1 id="product-name" class="product-name"></h1>
                 <div id="product-meta" class="product-meta"></div>
                 <div id="product-rate" class="product-rate"></div>
+                <div class="stock-badge">
+                    <span class="stock-dot"></span>
+                    In Stock
+                </div>
                 <div class="trust-badges">
                     <span class="trust-badge">100% Waterproof</span>
                     <span class="trust-badge">UV-Resistant</span>
