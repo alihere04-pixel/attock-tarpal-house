@@ -532,6 +532,55 @@
             border-color: var(--primary);
         }
 
+        .share-section {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .share-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .share-wa {
+            background-color: #25d366;
+            color: #ffffff;
+        }
+
+        .share-wa:hover {
+            background-color: #1fa854;
+        }
+
+        .share-fb {
+            background-color: #1877f2;
+            color: #ffffff;
+        }
+
+        .share-fb:hover {
+            background-color: #0e5fc7;
+        }
+
         .order-note {
             font-size: 0.8rem;
             color: var(--text-muted);
@@ -867,6 +916,13 @@
                     </ul>
                     <p class="info-note"><strong>Note:</strong> Custom sizes available. Price is calculated on area (Length × Width ÷ 9 × Rate per guz).</p>
                 </div>
+                <div class="share-section">
+                    <span class="share-label">Share this product:</span>
+                    <div class="share-buttons">
+                        <a id="share-whatsapp" class="share-btn share-wa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+                        <a id="share-facebook" class="share-btn share-fb" href="#" target="_blank" rel="noopener">Share on Facebook</a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -1124,6 +1180,12 @@
             productRateEl.textContent = product.rateLabel;
             productImageEl.src = product.images[0];
             productImageEl.alt = product.qualityName + ' ' + product.colorName;
+
+            // Share buttons
+            const currentUrl = window.location.href;
+            const shareText = product.qualityName + ' - ' + product.colorName + ' | ATTOCK TARPAL HOUSE';
+            document.getElementById('share-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(shareText + ' - ' + currentUrl);
+            document.getElementById('share-facebook').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(currentUrl);
 
             selectedSize = product.sizes[0];
             useCustom = false;
