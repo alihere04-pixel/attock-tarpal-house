@@ -248,6 +248,22 @@
                 padding: 0.4rem 0.65rem;
                 font-size: 0.75rem;
             }
+
+            .photo-main {
+                height: auto;
+                aspect-ratio: 1 / 1;
+                max-width: 100%;
+            }
+
+            .photo-thumbs {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .photo-thumb {
+                width: 60px;
+                height: 60px;
+            }
         }
 
         /* Left Column - Photo */
@@ -907,6 +923,17 @@
             text-align: center;
             font-size: 0.75rem;
             color: #475569;
+        }
+
+        @media (max-width: 480px) {
+            .photo-main {
+                max-width: 100%;
+            }
+
+            .photo-thumb {
+                width: 50px;
+                height: 50px;
+            }
         }
     </style>
 </head>
