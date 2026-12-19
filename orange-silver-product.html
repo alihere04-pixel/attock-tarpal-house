@@ -1140,16 +1140,16 @@
 
     <script>
         const PRODUCTS = {
-            "9x12": { name: "9x12", price: 1800, priceLabel: "Rs 1,800", image: "orange 1.jpg", images: ["orange 1.jpg", "orange 2.jpg", "orange 3.jpg", "orange 4.jpg", "orange 5.jpg", "orange 6.jpg"] },
-            "12x12": { name: "12x12", price: 2500, priceLabel: "Rs 2,500", image: "orange 1.jpg", images: ["orange 1.jpg", "orange 2.jpg", "orange 3.jpg", "orange 4.jpg", "orange 5.jpg", "orange 6.jpg"] },
-            "12x15": { name: "12x15", price: 3000, priceLabel: "Rs 3,000", image: "orange 1.jpg", images: ["orange 1.jpg", "orange 2.jpg", "orange 3.jpg", "orange 4.jpg", "orange 5.jpg", "orange 6.jpg"] },
-            "12x18": { name: "12x18", price: 3600, priceLabel: "Rs 3,600", image: "orange 1.jpg", images: ["orange 1.jpg", "orange 2.jpg", "orange 3.jpg", "orange 4.jpg", "orange 5.jpg", "orange 6.jpg"] },
-            "15x18": { name: "15x18", price: 4500, priceLabel: "Rs 4,500", image: "orange 1.jpg", images: ["orange 1.jpg", "orange 2.jpg", "orange 3.jpg", "orange 4.jpg", "orange 5.jpg", "orange 6.jpg"] },
-            "15x21": { name: "15x21", price: 5200, priceLabel: "Rs 5,200", image: "orange 1.jpg", images: ["orange 1.jpg", "orange 2.jpg", "orange 3.jpg", "orange 4.jpg", "orange 5.jpg", "orange 6.jpg"] },
-            "18x24": { name: "18x24", price: 7200, priceLabel: "Rs 7,200", image: "orange 1.jpg", images: ["orange 1.jpg", "orange 2.jpg", "orange 3.jpg", "orange 4.jpg", "orange 5.jpg", "orange 6.jpg"] },
-            "18x30": { name: "18x30", price: 9000, priceLabel: "Rs 9,000", image: "orange 1.jpg", images: ["orange 1.jpg", "orange 2.jpg", "orange 3.jpg", "orange 4.jpg", "orange 5.jpg", "orange 6.jpg"] },
-            "30x30-b": { name: "30x30 B Quality", price: 11500, priceLabel: "Rs 11,500", image: "orange 1.jpg", images: ["orange 1.jpg", "orange 2.jpg", "orange 3.jpg", "orange 4.jpg", "orange 5.jpg", "orange 6.jpg"] },
-            "30x30-a": { name: "30x30 A Quality", price: 14000, priceLabel: "Rs 14,000", image: "orange 1.jpg", images: ["orange 1.jpg", "orange 2.jpg", "orange 3.jpg", "orange 4.jpg", "orange 5.jpg", "orange 6.jpg"] }
+            "9x12": { name: "9x12", price: 1800, priceLabel: "Rs 1,800", image: "orange 1.webp", images: ["orange 1.webp", "orange 2.webp", "orange 3.webp", "orange 4.webp", "orange 5.webp", "orange 6.webp"] },
+            "12x12": { name: "12x12", price: 2500, priceLabel: "Rs 2,500", image: "orange 1.webp", images: ["orange 1.webp", "orange 2.webp", "orange 3.webp", "orange 4.webp", "orange 5.webp", "orange 6.webp"] },
+            "12x15": { name: "12x15", price: 3000, priceLabel: "Rs 3,000", image: "orange 1.webp", images: ["orange 1.webp", "orange 2.webp", "orange 3.webp", "orange 4.webp", "orange 5.webp", "orange 6.webp"] },
+            "12x18": { name: "12x18", price: 3600, priceLabel: "Rs 3,600", image: "orange 1.webp", images: ["orange 1.webp", "orange 2.webp", "orange 3.webp", "orange 4.webp", "orange 5.webp", "orange 6.webp"] },
+            "15x18": { name: "15x18", price: 4500, priceLabel: "Rs 4,500", image: "orange 1.webp", images: ["orange 1.webp", "orange 2.webp", "orange 3.webp", "orange 4.webp", "orange 5.webp", "orange 6.webp"] },
+            "15x21": { name: "15x21", price: 5200, priceLabel: "Rs 5,200", image: "orange 1.webp", images: ["orange 1.webp", "orange 2.webp", "orange 3.webp", "orange 4.webp", "orange 5.webp", "orange 6.webp"] },
+            "18x24": { name: "18x24", price: 7200, priceLabel: "Rs 7,200", image: "orange 1.webp", images: ["orange 1.webp", "orange 2.webp", "orange 3.webp", "orange 4.webp", "orange 5.webp", "orange 6.webp"] },
+            "18x30": { name: "18x30", price: 9000, priceLabel: "Rs 9,000", image: "orange 1.webp", images: ["orange 1.webp", "orange 2.webp", "orange 3.webp", "orange 4.webp", "orange 5.webp", "orange 6.webp"] },
+            "30x30-b": { name: "30x30 B Quality", price: 11500, priceLabel: "Rs 11,500", image: "orange 1.webp", images: ["orange 1.webp", "orange 2.webp", "orange 3.webp", "orange 4.webp", "orange 5.webp", "orange 6.webp"] },
+            "30x30-a": { name: "30x30 A Quality", price: 14000, priceLabel: "Rs 14,000", image: "orange 1.webp", images: ["orange 1.webp", "orange 2.webp", "orange 3.webp", "orange 4.webp", "orange 5.webp", "orange 6.webp"] }
         };
 
         const notFoundEl = document.getElementById('not-found');
@@ -1270,10 +1270,10 @@
             // Populate related products
             relatedGridEl.innerHTML = '';
             const relatedProducts = [
-                { name: "Canvas Tarpaulin", href: "category.html", img: "Canvas tirpal.jpg", price: "Rs 350 - Rs 600 per guz" },
-                { name: "Panaflex Tarpaulin", href: "panaflex-product.html", img: "flix 1.jpg", price: "Rs 1,200 - Rs 11,500" },
-                { name: "Yellow Lawa Plastic Tarpaulin", href: "yellow-lawa-product.html", img: "yellow p 1.jpg", price: "Rs 6,000 - Rs 7,000" },
-                { name: "Green Jali Shade Net", href: "green-jali-product.html", img: "jali 1.jpg", price: "Rs 400 - Rs 800 per guz" }
+                { name: "Canvas Tarpaulin", href: "category.html", img: "Canvas tirpal.webp", price: "Rs 350 - Rs 600 per guz" },
+                { name: "Panaflex Tarpaulin", href: "panaflex-product.html", img: "flix 1.webp", price: "Rs 1,200 - Rs 11,500" },
+                { name: "Yellow Lawa Plastic Tarpaulin", href: "yellow-lawa-product.html", img: "yellow p 1.webp", price: "Rs 6,000 - Rs 7,000" },
+                { name: "Green Jali Shade Net", href: "green-jali-product.html", img: "jali 1.webp", price: "Rs 400 - Rs 800 per guz" }
             ];
             relatedProducts.forEach(function(rel) {
                 const card = document.createElement('a');

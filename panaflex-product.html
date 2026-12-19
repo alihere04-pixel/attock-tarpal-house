@@ -1067,13 +1067,13 @@
 
     <script>
         const PRODUCTS = {
-            "8x10": { name: "8x10", price: 1200, priceLabel: "Rs 1,200", image: "flix 1.jpg", images: ["flix 1.jpg", "flix 2.jpg", "flix 3.jpg", "flix 4.jpg"] },
-            "12x12": { name: "12x12", price: 2000, priceLabel: "Rs 2,000", image: "flix 1.jpg", images: ["flix 1.jpg", "flix 2.jpg", "flix 3.jpg", "flix 4.jpg"] },
-            "12x15": { name: "12x15", price: 2500, priceLabel: "Rs 2,500", image: "flix 1.jpg", images: ["flix 1.jpg", "flix 2.jpg", "flix 3.jpg", "flix 4.jpg"] },
-            "12x18": { name: "12x18", price: 2800, priceLabel: "Rs 2,800", image: "flix 1.jpg", images: ["flix 1.jpg", "flix 2.jpg", "flix 3.jpg", "flix 4.jpg"] },
-            "15x18": { name: "15x18", price: 3500, priceLabel: "Rs 3,500", image: "flix 1.jpg", images: ["flix 1.jpg", "flix 2.jpg", "flix 3.jpg", "flix 4.jpg"] },
-            "17x24": { name: "17x24", price: 5300, priceLabel: "Rs 5,300", image: "flix 1.jpg", images: ["flix 1.jpg", "flix 2.jpg", "flix 3.jpg", "flix 4.jpg"] },
-            "30x30": { name: "30x30", price: 11500, priceLabel: "Rs 11,500", image: "flix 1.jpg", images: ["flix 1.jpg", "flix 2.jpg", "flix 3.jpg", "flix 4.jpg"] }
+            "8x10": { name: "8x10", price: 1200, priceLabel: "Rs 1,200", image: "flix 1.webp", images: ["flix 1.webp", "flix 2.jpg", "flix 3.webp", "flix 4.webp"] },
+            "12x12": { name: "12x12", price: 2000, priceLabel: "Rs 2,000", image: "flix 1.webp", images: ["flix 1.webp", "flix 2.jpg", "flix 3.webp", "flix 4.webp"] },
+            "12x15": { name: "12x15", price: 2500, priceLabel: "Rs 2,500", image: "flix 1.webp", images: ["flix 1.webp", "flix 2.jpg", "flix 3.webp", "flix 4.webp"] },
+            "12x18": { name: "12x18", price: 2800, priceLabel: "Rs 2,800", image: "flix 1.webp", images: ["flix 1.webp", "flix 2.jpg", "flix 3.webp", "flix 4.webp"] },
+            "15x18": { name: "15x18", price: 3500, priceLabel: "Rs 3,500", image: "flix 1.webp", images: ["flix 1.webp", "flix 2.jpg", "flix 3.webp", "flix 4.webp"] },
+            "17x24": { name: "17x24", price: 5300, priceLabel: "Rs 5,300", image: "flix 1.webp", images: ["flix 1.webp", "flix 2.jpg", "flix 3.webp", "flix 4.webp"] },
+            "30x30": { name: "30x30", price: 11500, priceLabel: "Rs 11,500", image: "flix 1.webp", images: ["flix 1.webp", "flix 2.jpg", "flix 3.webp", "flix 4.webp"] }
         };
 
         const notFoundEl = document.getElementById('not-found');
@@ -1194,10 +1194,10 @@
             // Populate related products
             relatedGridEl.innerHTML = '';
             const relatedProducts = [
-                { name: "Canvas Tarpaulin", href: "category.html", img: "Canvas tirpal.jpg", price: "Rs 350 - Rs 600 per guz" },
-                { name: "Orange & Silver Plastic", href: "orange-silver.html", img: "Orange&Silver.jpg", price: "Rs 1,800 - Rs 14,000" },
-                { name: "Yellow Lawa Plastic Tarpaulin", href: "yellow-lawa-product.html", img: "yellow p 1.jpg", price: "Rs 6,000 - Rs 7,000" },
-                { name: "Green Jali Shade Net", href: "green-jali-product.html", img: "jali 1.jpg", price: "Rs 400 - Rs 800 per guz" }
+                { name: "Canvas Tarpaulin", href: "category.html", img: "Canvas tirpal.webp", price: "Rs 350 - Rs 600 per guz" },
+                { name: "Orange & Silver Plastic", href: "orange-silver.html", img: "Orange&Silver.webp", price: "Rs 1,800 - Rs 14,000" },
+                { name: "Yellow Lawa Plastic Tarpaulin", href: "yellow-lawa-product.html", img: "yellow p 1.webp", price: "Rs 6,000 - Rs 7,000" },
+                { name: "Green Jali Shade Net", href: "green-jali-product.html", img: "jali 1.webp", price: "Rs 400 - Rs 800 per guz" }
             ];
             relatedProducts.forEach(function(rel) {
                 const card = document.createElement('a');
