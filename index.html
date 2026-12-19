@@ -1079,15 +1079,15 @@
                 <form id="contact-form" class="contact-form" action="javascript:void(0);" method="POST">
                     <div class="form-group">
                         <label for="name">Full Name</label>
-                        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                        <input type="text" id="name" name="name" placeholder="Enter your name" required autocomplete="name">
                     </div>
                     <div class="form-group">
                         <label for="phone">Phone Number</label>
-                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required autocomplete="tel">
                     </div>
                     <div class="form-group">
                         <label for="message">Your Inquiry</label>
-                        <textarea id="message" name="message" rows="4" placeholder="How can we help you?" required></textarea>
+                        <textarea id="message" name="message" rows="4" placeholder="How can we help you?" required autocomplete="off"></textarea>
                     </div>
                     <button type="submit" class="btn btn-primary">Send Message</button>
                 </form>
