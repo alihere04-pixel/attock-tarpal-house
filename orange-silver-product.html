@@ -933,7 +933,7 @@
             <div class="photo-column">
                 <div class="photo-gallery">
                     <div class="photo-main">
-                        <img id="product-image" src="" alt="" loading="lazy" decoding="async">
+                        <img id="product-image" src="" alt="" loading="lazy" decoding="async" width="480" height="480">
                     </div>
                     <div class="photo-thumbs" id="photo-thumbs"></div>
                 </div>
@@ -1219,7 +1219,7 @@
                 card.href = rel.href;
                 card.className = 'related-card';
                 card.innerHTML =
-                    '<div class="related-card-photo"><img src="' + rel.img + '" alt="' + rel.name + '" loading="lazy" decoding="async"></div>' +
+                    '<div class="related-card-photo"><img src="' + rel.img + '" alt="' + rel.name + '" loading="lazy" decoding="async" width="400" height="240"></div>' +
                     '<div class="related-card-info">' +
                     '<div class="related-card-name">' + rel.name + '</div>' +
                     '<div class="related-card-price">' + rel.price + '</div>' +
