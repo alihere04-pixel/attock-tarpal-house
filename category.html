@@ -9,7 +9,7 @@
     <meta property="og:description" content="Heavy-duty canvas tarpaulins in Green and Yellow. Custom sizes available. Order on WhatsApp.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://alihere04-pixel.github.io/attock-tarpal-house/category.html">
-    <style>
+        <link rel="stylesheet" href="category.css">
         :root {
             --bg: #ffffff;
             --bg-soft: #f8fafc;
@@ -432,7 +432,6 @@
                 padding: 0.75rem;
             }
         }
-    </style>
 </head>
 <body>
 
@@ -585,22 +584,6 @@
         </div>
     </footer>
 
-    <script>
-        // Products dropdown
-        document.addEventListener('DOMContentLoaded', function() {
-            var toggle = document.getElementById('productsDropdownToggle');
-            var menu = document.getElementById('productsDropdownMenu');
-            if (!toggle || !menu) return;
-            toggle.addEventListener('click', function(e) {
-                e.preventDefault();
-                menu.classList.toggle('open');
-            });
-            document.addEventListener('click', function(e) {
-                if (!toggle.contains(e.target) && !menu.contains(e.target)) {
-                    menu.classList.remove('open');
-                }
-            });
-        });
-    </script>
+    <script src="category.js" defer></script>
 </body>
 </html>
