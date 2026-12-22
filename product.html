@@ -1539,6 +1539,31 @@
                 ogDescription: cfg ? cfg.ogDescription : undefined,
                 ogUrl: window.location.href
             });
+            SEO.setup({
+                jsonLd: {
+                    "@context": "https://schema.org/",
+                    "@type": "Product",
+                    "name": currentProduct.qualityName + " " + currentProduct.colorName,
+                    "image": "https://alihere04-pixel.github.io/attock-tarpal-house/" + currentProduct.images[0].replace(' ', '%20'),
+                    "url": window.location.href,
+                    "offers": {
+                        "@type": "Offer",
+                        "priceSpecification": {
+                            "@type": "UnitPriceSpecification",
+                            "price": currentProduct.rate.toString(),
+                            "priceCurrency": "PKR",
+                            "unitText": "guz"
+                        }
+                    },
+                    "additionalProperty": [
+                        { "@type": "PropertyValue", "name": "Width", "value": currentProduct.width + " ft" },
+                        { "@type": "PropertyValue", "name": "Color", "value": currentProduct.color },
+                        { "@type": "PropertyValue", "name": "Quality", "value": currentProduct.qualityName },
+                        { "@type": "PropertyValue", "name": "Available Sizes", "value": currentProduct.sizes.join(", ") },
+                        { "@type": "PropertyValue", "name": "Custom Size", "value": currentProduct.customAllowed ? "Available" : "Not available" }
+                    ]
+                }
+            });
         } else {
             notFoundEl.style.display = 'block';
             detailEl.style.display = 'none';

@@ -46,5 +46,17 @@ const SEO = {
       let meta = document.querySelector('meta[property="og:url"]');
       if (meta) meta.content = config.ogUrl;
     }
+
+    // Set JSON-LD Product structured data
+    if (config.jsonLd) {
+      let existing = document.querySelector('script[type="application/ld+json"]');
+      if (existing) {
+        existing.remove();
+      }
+      const script = document.createElement('script');
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify(config.jsonLd);
+      document.head.appendChild(script);
+    }
   }
 };

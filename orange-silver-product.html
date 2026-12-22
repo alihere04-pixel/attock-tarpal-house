@@ -1321,6 +1321,20 @@
                     ogDescription: cfg.ogDescription,
                     ogUrl: window.location.href
                 });
+                SEO.setup({
+                    jsonLd: {
+                        "@context": "https://schema.org/",
+                        "@type": "Product",
+                        "name": currentProduct.name,
+                        "image": "https://alihere04-pixel.github.io/attock-tarpal-house/" + currentProduct.images[0].replace(' ', '%20'),
+                        "url": window.location.href,
+                        "offers": {
+                            "@type": "Offer",
+                            "price": currentProduct.price.toString(),
+                            "priceCurrency": "PKR"
+                        }
+                    }
+                });
             } else {
                 SEO.setup({
                     robots: 'noindex,follow'

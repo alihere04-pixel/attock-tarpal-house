@@ -1521,6 +1521,29 @@
                 ogDescription: cfg ? cfg.ogDescription : undefined,
                 ogUrl: window.location.href
             });
+            SEO.setup({
+                jsonLd: {
+                    "@context": "https://schema.org/",
+                    "@type": "Product",
+                    "name": currentGrade.name + " Shade Net",
+                    "image": "https://alihere04-pixel.github.io/attock-tarpal-house/" + currentGrade.images[0].replace(' ', '%20'),
+                    "url": window.location.href,
+                    "offers": {
+                        "@type": "Offer",
+                        "priceSpecification": {
+                            "@type": "UnitPriceSpecification",
+                            "price": currentGrade.rate.toString(),
+                            "priceCurrency": "PKR",
+                            "unitText": "guz"
+                        }
+                    },
+                    "additionalProperty": [
+                        { "@type": "PropertyValue", "name": "Roll Width", "value": currentGrade.rollWidth + " ft" },
+                        { "@type": "PropertyValue", "name": "Grade", "value": currentGrade.name },
+                        { "@type": "PropertyValue", "name": "Custom Size", "value": "Available" }
+                    ]
+                }
+            });
         } else {
             notFoundEl.style.display = 'block';
             detailEl.style.display = 'none';
