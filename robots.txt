@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Allow: /*.jpg
+Allow: /*.webp
+Allow: /*.png
+Allow: /*.css
+Allow: /*.js
+Disallow: /node_modules/
+Disallow: /package.json
+Disallow: /package-lock.json
+Sitemap: https://alihere04-pixel.github.io/attock-tarpal-house/sitemap.xml

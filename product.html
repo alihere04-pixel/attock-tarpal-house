@@ -1123,6 +1123,7 @@
         </div>
     </footer>
 
+    <script src="seo-helper.js"></script>
     <script>
         const PRODUCTS = {
             "canvas-green-2x2": {
@@ -1194,6 +1195,34 @@
                 image: "yellow 1.webp",
                 images: ["yellow 1.webp", "yellow 2.webp", "yellow 3.webp", "yellow 4.webp", "yellow 5.webp", "yellow 6.webp"],
                 customAllowed: true
+            }
+        };
+
+        const SEO_CONFIG = {
+            "canvas-green-2x2": {
+                description: "Green 2x2 Ply Canvas Tarpaulin — Width 3 ft, Rate Rs 350 per guz. Sizes: 9x12, 12x12, 12x15, 15x18 + Custom Size. Heavy-duty cotton canvas in Green colour. Order on WhatsApp.",
+                ogTitle: "Green 2x2 Ply Canvas Tarpaulin | ATTOCK TARPAL HOUSE",
+                ogDescription: "Green 2x2 Ply Canvas Tarpaulin — Width 3 ft, Rate Rs 350 per guz. Sizes: 9x12, 12x12, 12x15, 15x18 + Custom Size. Heavy-duty cotton canvas in Green colour. Order on WhatsApp."
+            },
+            "canvas-green-3x3-b": {
+                description: "Green 3x3 B Grade Canvas Tarpaulin — Width 3 ft, Rate Rs 400 per guz. Sizes: 9x12, 12x12, 12x15, 15x18 + Custom Size. Medium quality cotton canvas in Green colour. Order on WhatsApp.",
+                ogTitle: "Green 3x3 B Grade Canvas Tarpaulin | ATTOCK TARPAL HOUSE",
+                ogDescription: "Green 3x3 B Grade Canvas Tarpaulin — Width 3 ft, Rate Rs 400 per guz. Sizes: 9x12, 12x12, 12x15, 15x18 + Custom Size. Medium quality cotton canvas in Green colour. Order on WhatsApp."
+            },
+            "canvas-green-3x3-a": {
+                description: "Green 3x3 A Grade Canvas Tarpaulin — Width 3 ft, Rate Rs 450 per guz. Sizes: 9x12, 12x12, 12x15, 15x18 + Custom Size. Premium quality cotton canvas in Green colour. Order on WhatsApp.",
+                ogTitle: "Green 3x3 A Grade Canvas Tarpaulin | ATTOCK TARPAL HOUSE",
+                ogDescription: "Green 3x3 A Grade Canvas Tarpaulin — Width 3 ft, Rate Rs 450 per guz. Sizes: 9x12, 12x12, 12x15, 15x18 + Custom Size. Premium quality cotton canvas in Green colour. Order on WhatsApp."
+            },
+            "canvas-yellow-2x2": {
+                description: "Yellow 2x2 Ply Canvas Tarpaulin — Width 5 ft, Rate Rs 400 per guz. Sizes: 5x12, 10x12, 12.5x15, 12.5x18, 15x18 + Custom Size. Heavy-duty cotton canvas in Yellow colour. Order on WhatsApp.",
+                ogTitle: "Yellow 2x2 Ply Canvas Tarpaulin | ATTOCK TARPAL HOUSE",
+                ogDescription: "Yellow 2x2 Ply Canvas Tarpaulin — Width 5 ft, Rate Rs 400 per guz. Sizes: 5x12, 10x12, 12.5x15, 12.5x18, 15x18 + Custom Size. Heavy-duty cotton canvas in Yellow colour. Order on WhatsApp."
+            },
+            "canvas-yellow-3x3": {
+                description: "Yellow 4x5 Ply Canvas Tarpaulin — Width 5 ft, Rate Rs 600 per guz. Sizes: 5x12, 10x12, 12.5x15, 12.5x18, 15x18 + Custom Size. Heavy-duty cotton canvas in Yellow colour. Order on WhatsApp.",
+                ogTitle: "Yellow 4x5 Ply Canvas Tarpaulin | ATTOCK TARPAL HOUSE",
+                ogDescription: "Yellow 4x5 Ply Canvas Tarpaulin — Width 5 ft, Rate Rs 600 per guz. Sizes: 5x12, 10x12, 12.5x15, 12.5x18, 15x18 + Custom Size. Heavy-duty cotton canvas in Yellow colour. Order on WhatsApp."
             }
         };
 
@@ -1502,6 +1531,14 @@
         const productKey = getQueryParam('product');
         if (productKey) {
             renderProduct(productKey);
+            const cfg = SEO_CONFIG[productKey];
+            SEO.setup({
+                canonical: window.location.href,
+                description: cfg ? cfg.description : undefined,
+                ogTitle: cfg ? cfg.ogTitle : undefined,
+                ogDescription: cfg ? cfg.ogDescription : undefined,
+                ogUrl: window.location.href
+            });
         } else {
             notFoundEl.style.display = 'block';
             detailEl.style.display = 'none';

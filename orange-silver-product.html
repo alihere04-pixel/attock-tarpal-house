@@ -751,42 +751,6 @@
             border-top: 1px solid #e2e8f0;
         }
 
-        .info-heading {
-            font-size: 1rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 0.5rem;
-        }
-
-        .info-subheading {
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin-top: 0.75rem;
-            margin-bottom: 0.35rem;
-        }
-
-        .info-list {
-            list-style: disc;
-            padding-left: 1.25rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .info-list li {
-            font-size: 0.85rem;
-            color: #334155;
-            margin-bottom: 0.2rem;
-        }
-
-        .info-note {
-            font-size: 0.8rem;
-            color: #334155;
-            margin-top: 0.75rem;
-            padding-top: 0.75rem;
-            border-top: 1px solid #e2e8f0;
-        }
-
-        /* Info Section */
         .info-section {
             font-size: 0.85rem;
             color: var(--text-muted);
@@ -796,41 +760,6 @@
 
         .info-section p {
             margin-bottom: 0.5rem;
-        }
-
-        .info-heading {
-            font-size: 1rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 0.5rem;
-        }
-
-        .info-subheading {
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin-top: 0.75rem;
-            margin-bottom: 0.35rem;
-        }
-
-        .info-list {
-            list-style: disc;
-            padding-left: 1.25rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .info-list li {
-            font-size: 0.85rem;
-            color: #334155;
-            margin-bottom: 0.2rem;
-        }
-
-        .info-note {
-            font-size: 0.8rem;
-            color: #334155;
-            margin-top: 0.75rem;
-            padding-top: 0.75rem;
-            border-top: 1px solid #e2e8f0;
         }
 
         /* Footer */
@@ -1138,6 +1067,7 @@
         </div>
     </footer>
 
+    <script src="seo-helper.js"></script>
     <script>
         const PRODUCTS = {
             "9x12": { name: "9x12", price: 1800, priceLabel: "Rs 1,800", image: "orange 1.webp", images: ["orange 1.webp", "orange 2.webp", "orange 3.webp", "orange 4.webp", "orange 5.webp", "orange 6.webp"] },
@@ -1150,6 +1080,19 @@
             "18x30": { name: "18x30", price: 9000, priceLabel: "Rs 9,000", image: "orange 1.webp", images: ["orange 1.webp", "orange 2.webp", "orange 3.webp", "orange 4.webp", "orange 5.webp", "orange 6.webp"] },
             "30x30-b": { name: "30x30 B Quality", price: 11500, priceLabel: "Rs 11,500", image: "orange 1.webp", images: ["orange 1.webp", "orange 2.webp", "orange 3.webp", "orange 4.webp", "orange 5.webp", "orange 6.webp"] },
             "30x30-a": { name: "30x30 A Quality", price: 14000, priceLabel: "Rs 14,000", image: "orange 1.webp", images: ["orange 1.webp", "orange 2.webp", "orange 3.webp", "orange 4.webp", "orange 5.webp", "orange 6.webp"] }
+        };
+
+        const SEO_CONFIG = {
+            "30x30-b": {
+                description: "Orange & Silver Plastic Tarpaulin 30x30 B Quality — Rs 11,500. Heavy-duty HDPE, waterproof, UV-resistant. Order on WhatsApp.",
+                ogTitle: "Orange & Silver Plastic Tarpaulin 30x30 B Quality | ATTOCK TARPAL HOUSE",
+                ogDescription: "Orange & Silver Plastic Tarpaulin 30x30 B Quality — Rs 11,500. Heavy-duty HDPE, waterproof, UV-resistant. Order on WhatsApp."
+            },
+            "30x30-a": {
+                description: "Orange & Silver Plastic Tarpaulin 30x30 A Quality — Rs 14,000. Heavy-duty HDPE, waterproof, UV-resistant. Order on WhatsApp.",
+                ogTitle: "Orange & Silver Plastic Tarpaulin 30x30 A Quality | ATTOCK TARPAL HOUSE",
+                ogDescription: "Orange & Silver Plastic Tarpaulin 30x30 A Quality — Rs 14,000. Heavy-duty HDPE, waterproof, UV-resistant. Order on WhatsApp."
+            }
         };
 
         const notFoundEl = document.getElementById('not-found');
@@ -1369,6 +1312,20 @@
         const sizeKey = getQueryParam('size');
         if (sizeKey) {
             renderProduct(sizeKey);
+            const cfg = SEO_CONFIG[sizeKey];
+            if (cfg) {
+                SEO.setup({
+                    canonical: window.location.href,
+                    description: cfg.description,
+                    ogTitle: cfg.ogTitle,
+                    ogDescription: cfg.ogDescription,
+                    ogUrl: window.location.href
+                });
+            } else {
+                SEO.setup({
+                    robots: 'noindex,follow'
+                });
+            }
         } else {
             notFoundEl.style.display = 'block';
             detailEl.style.display = 'none';

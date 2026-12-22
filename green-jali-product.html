@@ -996,7 +996,6 @@
                     In Stock
                 </div>
                 <div class="trust-badges">
-                    <span class="trust-badge">100% Waterproof</span>
                     <span class="trust-badge">UV-Resistant</span>
                     <span class="trust-badge">Heavy-Duty</span>
                 </div>
@@ -1142,10 +1141,24 @@
         </div>
     </footer>
 
+    <script src="seo-helper.js"></script>
     <script>
         const GRADES = {
             "a": { name: "A Grade", gradeKey: "a", rollWidth: 13, rate: 800, rateLabel: "Rs 800 per guz", image: "jali 1.webp", images: ["jali 1.webp", "jali 2.webp", "jali 3.webp", "jali 4.webp", "jali 5.webp", "jali 6.webp"] },
             "c": { name: "C Grade", gradeKey: "c", rollWidth: 10, rate: 400, rateLabel: "Rs 400 per guz", image: "jali 1.webp", images: ["jali 1.webp", "jali 2.webp", "jali 3.webp", "jali 4.webp", "jali 5.webp", "jali 6.webp"] }
+        };
+
+        const SEO_CONFIG = {
+            "a": {
+                description: "Green Jali A Grade Shade Net — Width 13 ft, Rate Rs 800 per guz. UV-resistant HDPE shade net with custom cutting calculator. Order on WhatsApp.",
+                ogTitle: "Green Jali A Grade Shade Net | ATTOCK TARPAL HOUSE",
+                ogDescription: "Green Jali A Grade Shade Net — Width 13 ft, Rate Rs 800 per guz. UV-resistant HDPE shade net with custom cutting calculator. Order on WhatsApp."
+            },
+            "c": {
+                description: "Green Jali C Grade Shade Net — Width 10 ft, Rate Rs 400 per guz. UV-resistant HDPE shade net with custom cutting calculator. Order on WhatsApp.",
+                ogTitle: "Green Jali C Grade Shade Net | ATTOCK TARPAL HOUSE",
+                ogDescription: "Green Jali C Grade Shade Net — Width 10 ft, Rate Rs 400 per guz. UV-resistant HDPE shade net with custom cutting calculator. Order on WhatsApp."
+            }
         };
 
         const notFoundEl = document.getElementById('not-found');
@@ -1500,6 +1513,14 @@
         const gradeKey = getQueryParam('grade');
         if (gradeKey) {
             renderGrade(gradeKey);
+            const cfg = SEO_CONFIG[gradeKey];
+            SEO.setup({
+                canonical: window.location.href,
+                description: cfg ? cfg.description : undefined,
+                ogTitle: cfg ? cfg.ogTitle : undefined,
+                ogDescription: cfg ? cfg.ogDescription : undefined,
+                ogUrl: window.location.href
+            });
         } else {
             notFoundEl.style.display = 'block';
             detailEl.style.display = 'none';
